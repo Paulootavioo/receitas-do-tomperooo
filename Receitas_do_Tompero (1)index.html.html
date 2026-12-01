@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Receitas deliciosas para adoçar seus melhores momentos.">
+  <title>Receitas do Tompero 🍰</title>
+  <style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brown:#55352b;--brown2:#805b4c;--rose:#d9917e;--rose-light:#fff1eb;--cream:#fffaf6;--ink:#493b35;--muted:#8b7770;--line:#f0e3dc}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--ink)}
+a{text-decoration:none;color:inherit}button,input{font:inherit}
+.header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:rgba(255,250,246,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.logo{font-family:"Playfair Display",serif;font-size:22px;font-weight:800;color:var(--brown)}.logo span{color:var(--rose)}
+.nav{display:flex;align-items:center;gap:30px}.nav>a{font-size:14px;font-weight:700;transition:.2s}.nav>a:hover{color:var(--rose)}
+.favorites-button{border:0;border-radius:30px;padding:11px 16px;background:var(--rose-light);color:var(--brown);font-weight:700;cursor:pointer}.favorites-button span{margin-left:5px;background:#f3d4c8;padding:3px 8px;border-radius:20px}
+.menu-toggle{display:none;border:0;background:none;font-size:25px;color:var(--brown)}
+.hero{min-height:570px;padding:70px 10%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;background:linear-gradient(120deg,#fff4ee,#f8e5dc)}
+.eyebrow{display:inline-block;padding:9px 14px;border-radius:30px;background:#f8e2d8;color:#a96553;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.hero h1,.section-heading h2,.about h2{font-family:"Playfair Display",serif;color:var(--brown);font-weight:700}
+.hero h1{font-size:clamp(42px,5vw,64px);line-height:1.08;margin:22px 0}
+.hero-copy>p{max-width:460px;color:#79665d;line-height:1.8;font-size:15px;margin-bottom:28px}
+.primary-button{display:inline-flex;align-items:center;gap:20px;background:var(--brown);color:white;padding:15px 22px;border-radius:30px;font-size:13px;font-weight:700;transition:.25s}
+.primary-button:hover{background:#956653;transform:translateY(-3px)}.primary-button span{font-size:19px}
+.hero-note{margin-top:35px;color:var(--muted);font-size:12px}.hero-note span{font-size:18px;margin-right:7px}
+.hero-photo-wrap{position:relative}.hero-photo{width:100%;height:390px;object-fit:cover;border-radius:28px;box-shadow:0 22px 55px #694b3b25;display:block}
+.photo-sticker{position:absolute;bottom:20px;left:-20px;background:white;padding:14px 20px;border-radius:16px;color:var(--brown);font-family:"Playfair Display",serif;font-weight:700;box-shadow:0 8px 25px #00000012}
+.recipes-section{padding:90px 9%}.section-heading{text-align:center}.section-heading h2,.about h2{font-size:clamp(30px,4vw,43px);margin:17px 0 10px}.section-heading p{font-size:14px;color:var(--muted)}
+.toolbar{max-width:850px;margin:35px auto 38px}.search-box{height:55px;display:flex;align-items:center;gap:12px;padding:0 18px;background:white;border:1px solid var(--line);border-radius:30px;box-shadow:0 6px 20px #57392a08}.search-box>span{font-size:26px;color:#a77d6d}.search-box input{flex:1;min-width:0;border:0;outline:0;color:var(--ink);background:transparent}.search-box button{border:0;background:transparent;color:#9a8176;font-size:23px;cursor:pointer}
+.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:22px}.filter{border:1px solid #eadbd3;background:white;color:var(--brown);padding:9px 17px;border-radius:30px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}.filter:hover,.filter.active{background:var(--brown);color:white;border-color:var(--brown)}
+.list-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.list-heading h3{font-family:"Playfair Display",serif;color:var(--brown);font-size:23px}.list-heading span{font-size:12px;color:var(--muted)}
+.recipe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.recipe-card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 8px 30px #55352b0d;transition:.25s}.recipe-card:hover{transform:translateY(-6px);box-shadow:0 15px 35px #55352b17}
+.card-image{height:215px;position:relative;overflow:hidden;background:#f4e8e1}.card-image img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}.recipe-card:hover .card-image img{transform:scale(1.05)}
+.heart{position:absolute;top:13px;right:13px;width:39px;height:39px;border:0;border-radius:50%;background:white;color:#b49d94;font-size:21px;cursor:pointer;box-shadow:0 3px 12px #0002}.heart.saved{color:#dc6074}
+.card-body{padding:19px}.card-category{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#b77965}.card-body h3{font-family:"Playfair Display",serif;color:var(--brown);font-size:21px;margin:9px 0}.card-body p{font-size:12px;line-height:1.65;color:var(--muted);min-height:40px}.card-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f2eae5;padding-top:14px;margin-top:16px}.time{font-size:11px;color:var(--muted)}.view-recipe{border:0;background:var(--rose-light);color:var(--brown);padding:9px 13px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer}.view-recipe:hover{background:#f3d4c8}
+.empty{grid-column:1/-1;text-align:center;padding:55px 15px;color:var(--muted)}.empty b{display:block;font-size:45px;margin-bottom:12px}
+.about{padding:78px 12%;background:#f7e8e0;display:flex;justify-content:space-between;align-items:center;gap:30px}.about>div:first-child{max-width:590px}.about p{font-size:14px;line-height:1.8;color:#806b61;margin:18px 0 25px}.about-art{font-size:145px}
+footer{padding:30px 8%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;background:#493027;color:#ead9d0;font-size:12px}.footer-logo{color:white;font-size:19px}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:#241711b8;padding:20px;align-items:center;justify-content:center}.modal.open{display:flex}.modal-card{position:relative;width:min(700px,100%);max-height:90vh;overflow:auto;background:white;border-radius:22px;padding:28px}.modal-close{position:sticky;top:0;float:right;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:var(--rose-light);color:var(--brown);font-size:25px;cursor:pointer}.modal-image{width:100%;height:250px;object-fit:cover;border-radius:15px;margin:8px 0 18px}.modal-card h2{font-family:"Playfair Display",serif;color:var(--brown);font-size:30px;margin:8px 0}.modal-card h3{color:var(--brown);margin:22px 0 10px}.modal-card p,.modal-card li{font-size:13px;line-height:1.8;color:#79665d}.modal-card ul,.modal-card ol{padding-left:22px}.modal-card li{padding:3px 0}.modal-meta{font-size:12px;color:#a27865;margin:10px 0 16px}.modal-favorite{margin-top:22px;border:0;cursor:pointer}
+@media(max-width:900px){.hero{padding:60px 7%;gap:30px}.recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recipes-section{padding:70px 6%}}
+@media(max-width:650px){.header{height:70px;padding:0 5%}.logo{font-size:18px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:69px;left:0;width:100%;padding:22px;background:var(--cream);border-bottom:1px solid var(--line);flex-direction:column;gap:20px}.nav.open{display:flex}.hero{grid-template-columns:1fr;padding:52px 7%;gap:35px}.hero h1{font-size:44px}.hero-photo{height:275px}.photo-sticker{left:12px}.recipes-section{padding:62px 5%}.recipe-grid{grid-template-columns:1fr}.card-image{height:235px}.about{padding:60px 7%;flex-direction:column;align-items:flex-start}.about-art{align-self:center;font-size:105px}footer{flex-direction:column;text-align:center}.modal-card{padding:19px}.modal-image{height:195px}}
+
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#inicio">🍰 Receitas do <span>Tompero</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#inicio">Início</a><a href="#receitas">Receitas</a><a href="#sobre">Sobre</a>
+      <button class="favorites-button" id="showFavorites">♥ Favoritos <span id="favoriteCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">FEITO COM AMOR ❤️</span>
+        <h1>O sabor de casa<br>em cada fatia!</h1>
+        <p>Encontre receitas deliciosas para deixar seu dia mais doce. Escolha uma receita, reúna os ingredientes e aproveite cada momento.</p>
+        <a class="primary-button" href="#receitas">Ver receitas <span>→</span></a>
+        <div class="hero-note"><span>🍓</span> Receitas simples, momentos inesquecíveis.</div>
+      </div>
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85" alt="Bolo de chocolate com cobertura">
+        <div class="photo-sticker">Uma dose extra<br>de carinho 💛</div>
+      </div>
+    </section>
+
+    <section class="recipes-section" id="receitas">
+      <div class="section-heading">
+        <span class="eyebrow">NOSSO LIVRO DE RECEITAS</span>
+        <h2>Encontre sua próxima delícia!</h2>
+        <p>Receitas especiais para adoçar seus melhores momentos.</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar receita ou ingrediente..." aria-label="Buscar receita ou ingrediente"><button id="clearSearch" aria-label="Limpar busca">×</button></label>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="list-heading"><h3 id="listTitle">Todas as receitas</h3><span id="resultCount"></span></div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+    </section>
+
+    <section class="about" id="sobre">
+      <div>
+        <span class="eyebrow">UM POUQUINHO SOBRE NÓS</span>
+        <h2>Mais que receitas,<br>momentos especiais.</h2>
+        <p>O Receitas do Tompero reúne sabores especiais para sua família. Acreditamos que cozinhar é uma forma simples e deliciosa de demonstrar carinho.</p>
+        <a class="primary-button" href="#receitas">Conheça nossas receitas <span>→</span></a>
+      </div>
+      <div class="about-art" aria-hidden="true">🧁</div>
+    </section>
+  </main>
+
+  <footer><a class="logo footer-logo" href="#inicio">🍰 Receitas do Tompero</a><span>© <span id="year"></span> Receitas do Tompero</span><span>Feito com amor ❤️</span></footer>
+
+  <div class="modal" id="recipeModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Fechar">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <script>
+const recipes = [
+{id:1,name:"Bolo de Chocolate",category:"Bolos",time:"50 min",description:"Bolo fofinho, molhadinho e com uma deliciosa cobertura de chocolate.",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80",ingredients:["3 ovos","2 xícaras de farinha de trigo","1 xícara de açúcar","1 xícara de chocolate em pó","1 xícara de leite","½ xícara de óleo","1 colher (sopa) de fermento"],steps:["Misture os ovos, o açúcar e o óleo.","Acrescente o leite, a farinha e o chocolate em pó.","Misture até obter uma massa homogênea.","Adicione o fermento delicadamente.","Despeje em uma forma untada e enfarinhada.","Asse em forno preaquecido a 180 °C por cerca de 40 minutos."]},
+{id:2,name:"Bolo de Cenoura",category:"Bolos",time:"45 min",description:"O clássico bolo de cenoura com cobertura cremosa de chocolate.",image:"https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=900&q=80",ingredients:["3 cenouras médias","3 ovos","1 xícara de óleo","2 xícaras de açúcar","2 xícaras de farinha de trigo","1 colher (sopa) de fermento"],steps:["Bata no liquidificador a cenoura, os ovos e o óleo.","Passe para uma tigela e misture o açúcar e a farinha.","Acrescente o fermento.","Coloque em forma untada.","Asse a 180 °C por cerca de 40 minutos."]},
+{id:3,name:"Bolo de Morango",category:"Bolos",time:"60 min",description:"Massa macia com creme delicado e morangos fresquinhos.",image:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80",ingredients:["3 ovos","2 xícaras de farinha","1 xícara de açúcar","1 xícara de leite","1 colher de fermento","1 caixa de morangos","1 caixa de leite condensado"],steps:["Bata os ovos com o açúcar.","Adicione o leite e a farinha.","Misture o fermento delicadamente.","Asse a 180 °C por cerca de 35 minutos.","Depois de frio, recheie com creme e decore com morangos."]},
+{id:4,name:"Brownie de Chocolate",category:"Sobremesas",time:"35 min",description:"Casquinha crocante por fora e interior macio e chocolatudo.",image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80",ingredients:["200 g de chocolate meio amargo","100 g de manteiga","3 ovos","1 xícara de açúcar","1 xícara de farinha","2 colheres de chocolate em pó"],steps:["Derreta o chocolate com a manteiga.","Misture os ovos e o açúcar.","Acrescente o chocolate derretido.","Adicione a farinha e o chocolate em pó.","Coloque em uma forma untada e asse a 180 °C por cerca de 25 minutos."]},
+{id:5,name:"Pudim de Leite",category:"Sobremesas",time:"90 min",description:"Pudim tradicional, cremoso e com uma calda de caramelo.",image:"https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=80",ingredients:["1 lata de leite condensado","2 medidas da lata de leite","3 ovos","1 xícara de açúcar para a calda"],steps:["Derreta o açúcar até formar um caramelo e espalhe na forma.","Bata o leite condensado, o leite e os ovos.","Despeje na forma caramelizada.","Asse em banho-maria a 180 °C por aproximadamente 1 hora.","Espere esfriar e leve à geladeira antes de desenformar."]},
+{id:6,name:"Brigadeiro",category:"Doces",time:"25 min",description:"O docinho brasileiro que não pode faltar em uma comemoração.",image:"https://images.unsplash.com/photo-1581798459219-318e76aecc7b?auto=format&fit=crop&w=900&q=80",ingredients:["1 lata de leite condensado","3 colheres de chocolate em pó","1 colher de manteiga","Chocolate granulado"],steps:["Coloque os ingredientes, menos o granulado, em uma panela.","Mexa em fogo baixo até desgrudar do fundo.","Deixe esfriar completamente.","Enrole e passe no chocolate granulado."]},
+{id:7,name:"Cupcake de Baunilha",category:"Doces",time:"40 min",description:"Bolinhos delicados, macios e perfeitos para compartilhar.",image:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=900&q=80",ingredients:["2 ovos","1 xícara de açúcar","2 xícaras de farinha","½ xícara de leite","½ xícara de manteiga","1 colher de baunilha","1 colher de fermento"],steps:["Misture a manteiga e o açúcar.","Adicione os ovos e a baunilha.","Acrescente a farinha e o leite aos poucos.","Misture o fermento.","Distribua em forminhas e asse a 180 °C por cerca de 20 minutos."]},
+{id:8,name:"Cheesecake",category:"Sobremesas",time:"70 min + geladeira",description:"Sobremesa cremosa com base crocante e cobertura de frutas.",image:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=900&q=80",ingredients:["200 g de biscoito maisena","100 g de manteiga","300 g de cream cheese","1 lata de leite condensado","2 ovos","Geleia de frutas vermelhas"],steps:["Triture os biscoitos e misture com a manteiga.","Forre o fundo de uma forma.","Bata o cream cheese, o leite condensado e os ovos.","Despeje sobre a base e asse a 160 °C até firmar.","Depois de frio, cubra com geleia e leve à geladeira."]},
+{id:9,name:"Torta de Limão",category:"Tortas",time:"50 min + geladeira",description:"Recheio cremoso de limão em uma base crocante de biscoito.",image:"https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=80",ingredients:["200 g de biscoito maisena","100 g de manteiga","1 lata de leite condensado","1 caixa de creme de leite","Suco de 3 limões"],steps:["Triture os biscoitos e misture com a manteiga.","Forre o fundo de uma forma.","Misture o leite condensado, o creme de leite e o suco de limão.","Coloque o recheio sobre a base.","Leve à geladeira por pelo menos 3 horas."]},
+{id:10,name:"Cookies de Chocolate",category:"Doces",time:"30 min",description:"Cookies douradinhos, com gotas de chocolate em cada mordida.",image:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80",ingredients:["2 xícaras de farinha","100 g de manteiga","1 xícara de açúcar mascavo","1 ovo","1 colher de baunilha","1 xícara de gotas de chocolate"],steps:["Misture a manteiga e o açúcar.","Acrescente o ovo e a baunilha.","Adicione a farinha aos poucos.","Misture as gotas de chocolate.","Modele os cookies e asse a 180 °C por cerca de 12 minutos."]},
+{id:11,name:"Bolo de Fubá",category:"Bolos",time:"45 min",description:"Receita tradicional com gostinho de café da tarde em família.",image:"https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=900&q=80",ingredients:["2 xícaras de fubá","1 xícara de farinha","3 ovos","1 xícara de leite","1 xícara de açúcar","½ xícara de óleo","1 colher de fermento"],steps:["Bata os ovos, o açúcar, o leite e o óleo.","Acrescente o fubá e a farinha.","Misture até ficar homogêneo.","Adicione o fermento.","Despeje em forma untada e asse a 180 °C por cerca de 35 minutos."]},
+{id:12,name:"Mousse de Maracujá",category:"Sobremesas",time:"15 min + geladeira",description:"Uma sobremesa leve, cremosa e com o sabor do maracujá.",image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=80",ingredients:["1 lata de leite condensado","1 caixa de creme de leite","1 xícara de suco concentrado de maracujá","Polpa de maracujá para decorar"],steps:["Coloque o leite condensado e o creme de leite no liquidificador.","Adicione o suco de maracujá.","Bata até ficar cremoso.","Distribua em taças, decore e leve à geladeira por pelo menos 3 horas."]}
+];
+
+const $ = (selector) => document.querySelector(selector);
+const grid = $("#recipeGrid");
+const search = $("#searchInput");
+const filters = $("#filters");
+const modal = $("#recipeModal");
+let activeCategory = "Todas";
+let favoritesOnly = false;
+let favorites = [];
+try { favorites = JSON.parse(localStorage.getItem("tompero-favorites") || "[]"); if (!Array.isArray(favorites)) favorites = []; } catch { favorites = []; }
+
+const categories = ["Todas", "Bolos", "Sobremesas", "Doces", "Tortas"];
+function saveFavorites() {
+  try { localStorage.setItem("tompero-favorites", JSON.stringify(favorites)); } catch {}
+  $("#favoriteCount").textContent = favorites.length;
+}
+function renderFilters() {
+  filters.innerHTML = categories.map(category =>
+    `<button class="filter ${category === activeCategory ? "active" : ""}" data-category="${category}">${category}</button>`
+  ).join("");
+}
+function renderRecipes() {
+  const term = search.value.trim().toLocaleLowerCase("pt-BR");
+  const shown = recipes.filter(recipe => {
+    const categoryMatch = activeCategory === "Todas" || recipe.category === activeCategory;
+    const favoriteMatch = !favoritesOnly || favorites.includes(recipe.id);
+    const searchable = [recipe.name, recipe.category, recipe.description, ...recipe.ingredients].join(" ").toLocaleLowerCase("pt-BR");
+    return categoryMatch && favoriteMatch && searchable.includes(term);
+  });
+  $("#listTitle").textContent = favoritesOnly ? "Minhas receitas favoritas" : activeCategory === "Todas" ? "Todas as receitas" : activeCategory;
+  $("#resultCount").textContent = `${shown.length} receita(s)`;
+  if (!shown.length) {
+    grid.innerHTML = `<div class="empty"><b>🍰</b><strong>Nenhuma receita encontrada</strong><p>Tente mudar a busca ou escolher outra categoria.</p></div>`;
+    return;
+  }
+  grid.innerHTML = shown.map(recipe => `
+    <article class="recipe-card">
+      <div class="card-image">
+        <img src="${recipe.image}" alt="${recipe.name}" loading="lazy">
+        <button class="heart ${favorites.includes(recipe.id) ? "saved" : ""}" data-favorite="${recipe.id}" aria-label="Favoritar ${recipe.name}" aria-pressed="${favorites.includes(recipe.id)}">${favorites.includes(recipe.id) ? "♥" : "♡"}</button>
+      </div>
+      <div class="card-body">
+        <span class="card-category">${recipe.category}</span>
+        <h3>${recipe.name}</h3><p>${recipe.description}</p>
+        <div class="card-bottom"><span class="time">◷ ${recipe.time}</span><button class="view-recipe" data-open="${recipe.id}">Ver receita →</button></div>
+      </div>
+    </article>`).join("");
+}
+function toggleFavorite(id) {
+  favorites = favorites.includes(id) ? favorites.filter(item => item !== id) : [...favorites, id];
+  saveFavorites();
+  renderRecipes();
+}
+function openRecipe(id) {
+  const recipe = recipes.find(item => item.id === id);
+  if (!recipe) return;
+  $("#modalContent").innerHTML = `
+    <img class="modal-image" src="${recipe.image}" alt="${recipe.name}">
+    <span class="card-category">${recipe.category}</span>
+    <h2 id="modalTitle">${recipe.name}</h2>
+    <p>${recipe.description}</p><p class="modal-meta">◷ Tempo de preparo: ${recipe.time}</p>
+    <h3>🛒 Ingredientes</h3><ul>${recipe.ingredients.map(item => `<li>${item}</li>`).join("")}</ul>
+    <h3>👩‍🍳 Modo de preparo</h3><ol>${recipe.steps.map(step => `<li>${step}</li>`).join("")}</ol>
+    <button class="primary-button modal-favorite" id="modalFavorite">${favorites.includes(id) ? "♥ Remover dos favoritos" : "♡ Adicionar aos favoritos"}</button>`;
+  $("#modalFavorite").addEventListener("click", () => { toggleFavorite(id); openRecipe(id); });
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  $("#closeModal").focus();
+}
+function closeModal() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+filters.addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+  activeCategory = button.dataset.category;
+  favoritesOnly = false;
+  renderFilters();
+  renderRecipes();
+});
+grid.addEventListener("click", event => {
+  const favorite = event.target.closest("[data-favorite]");
+  const open = event.target.closest("[data-open]");
+  if (favorite) toggleFavorite(Number(favorite.dataset.favorite));
+  if (open) openRecipe(Number(open.dataset.open));
+});
+search.addEventListener("input", renderRecipes);
+$("#clearSearch").addEventListener("click", () => { search.value = ""; renderRecipes(); search.focus(); });
+$("#showFavorites").addEventListener("click", () => {
+  favoritesOnly = !favoritesOnly;
+  activeCategory = "Todas";
+  renderFilters();
+  renderRecipes();
+  $("#receitas").scrollIntoView({behavior:"smooth"});
+});
+$("#closeModal").addEventListener("click", closeModal);
+modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+document.addEventListener("keydown", event => { if (event.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+$("#menuToggle").addEventListener("click", () => $("#nav").classList.toggle("open"));
+$("#nav").addEventListener("click", event => { if (event.target.closest("a")) $("#nav").classList.remove("open"); });
+$("#year").textContent = new Date().getFullYear();
+saveFavorites();
+renderFilters();
+renderRecipes();
+
+</script>
+</body>
+</html>
